@@ -1,0 +1,39 @@
+[package]
+name = "cuebell"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Wakes your AI agent the moment something happens: a program ends, a log line appears, a port opens, a file is finished, a window pops up"
+license = "MIT"
+repository = "https://github.com/diellirexhaj/cuebell"
+readme = "README.md"
+keywords = ["mcp", "ai-agents", "watch", "events", "claude-code"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "time", "sync", "process", "fs"] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_ToolHelp", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock", "Win32_Security", "Win32_Security_Authorization", "Win32_UI_WindowsAndMessaging", "Win32_UI_Accessibility", "Win32_Storage_FileSystem", "Win32_Graphics_Dwm", "Win32_System_Console"] }
+
+[target."cfg(unix)".dependencies]
+libc = "0.2.192"
+
+[target."cfg(windows)".dev-dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_Graphics_Gdi"] }
