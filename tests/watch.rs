@@ -263,6 +263,7 @@ async fn files() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("video.mp4");
     let waiting = tokio::spawn(ring(json!({"file": dir.path().join("*.mp4")})));
+    sleep(Duration::from_millis(400)).await;
     let mut file = File::create(&path).unwrap();
     file.write_all(b"first half").unwrap();
     file.flush().unwrap();

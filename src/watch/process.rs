@@ -270,6 +270,46 @@ mod unix {
         }
     }
 
+    #[cfg(target_os = "linux")]
+    pub fn pids(name: &str) -> Vec<u32> {
+        let Ok(entries) = std::fs::read_dir("/proc") else { return Vec::new() };
+        entries
+            .flatten()
+            .filter_map(|e| e.file_name().to_str()?.parse().ok())
+            .filter(|pid| *pid != std::process::id() && is_named(*pid, name).unwrap_or(false))
+            .collect()
+    }
+
+    /// `None` when the process is gone or not ours to look at.
+    #[cfg(target_os = "linux")]
+    fn is_named(pid: u32, name: &str) -> Option<bool> {
+        let read = |what: &str| std::fs::read(format!("/proc/{pid}/{what}")).ok();
+        // `1234 (name) S ...`, and the name can contain brackets as well
+        let stat = read("stat")?;
+        let start = stat.iter().position(|b| *b == b'(')? + 1;
+        let end = stat.iter().rposition(|b| *b == b')')?;
+        let short = stat.get(start..end)?;
+        if matches!(stat.get(end + 2), Some(b'Z' | b'X')) {
+            return Some(false); // ended, its parent only has not asked yet
+        }
+        if short == name.as_bytes() {
+            return Some(true);
+        }
+        // Programs can rename themselves, Node.js does
+        let exe = std::fs::read_link(format!("/proc/{pid}/exe")).ok();
+        if exe.is_some_and(|e| e.file_name().is_some_and(|f| f == name)) {
+            return Some(true);
+        }
+        // Linux cuts the name after 15 bytes. A script has its full name behind the one of its interpreter
+        let is_name = |arg: &[u8]| arg.rsplit(|b| *b == b'/').next() == Some(name.as_bytes());
+        Some(
+            short.len() == 15
+                && name.as_bytes().starts_with(short)
+                && read("cmdline")?.split(|b| *b == 0).take(2).any(is_name),
+        )
+    }
+
+    #[cfg(not(target_os = "linux"))]
     pub fn pids(name: &str) -> Vec<u32> {
         let Ok(out) = std::process::Command::new("ps").args(["-axo", "pid=,comm="]).output() else {
             return Vec::new();
