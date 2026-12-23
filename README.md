@@ -131,7 +131,7 @@ In Git Bash, a pattern that starts with `/` is turned into a Windows path before
 
 ## State of things
 
-Version 0.1. The tests run every condition with real files, programs, ports and windows. One writes 60,000 lines while the file is replaced again and again, and no line may be missing. They ran on Windows 11. The Linux and macOS versions compile, but nobody has used them yet.
+Version 0.1. The tests run every condition with real files, programs, ports and windows. One writes 60,000 lines while the file is replaced again and again, and no line may be missing. They pass on Windows and on Linux. The macOS version compiles, but its tests have not run yet. Real work with an agent was only tried on Windows 11.
 
 Not there yet: "what changed in this folder since I last looked", undo for what an agent did, and HTTP checks.
 
