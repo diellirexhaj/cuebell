@@ -29,7 +29,9 @@ One small program, no account, nothing leaves the computer.
 
 ## Install
 
-With a current version of [Rust](https://rustup.rs):
+Download it from the [latest release](https://github.com/diellirexhaj/cuebell/releases/latest) for Windows, Linux or a Mac with an Apple chip, unpack it, and put the program into a folder that is on your `PATH`. The files are not signed, so Windows and macOS may warn you at the first start.
+
+Or build it with a current version of [Rust](https://rustup.rs), also for an Intel Mac or an older Linux:
 
 ```sh
 cargo install --git https://github.com/diellirexhaj/cuebell
@@ -131,7 +133,7 @@ In Git Bash, a pattern that starts with `/` is turned into a Windows path before
 
 ## State of things
 
-Version 0.1. The tests run every condition with real files, programs, ports and windows. One writes 60,000 lines while the file is replaced again and again, and no line may be missing. They pass on Windows and on Linux. The macOS version compiles, but its tests have not run yet. Real work with an agent was only tried on Windows 11.
+Version 0.1. The tests run every condition with real files, programs, ports and windows. One writes 60,000 lines while the file is replaced again and again, and no line may be missing. They pass on Windows, Linux and macOS. Real work with an agent was only tried on Windows 11.
 
 Not there yet: "what changed in this folder since I last looked", undo for what an agent did, and HTTP checks.
 
